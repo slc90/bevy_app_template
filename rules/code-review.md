@@ -22,7 +22,8 @@ Code Review 使用 `$code-review` Skill，由独立的 Reviewer Subagent 执行�
 
 Reviewer 只负责静态代码审查，不修改代码、不修复 Findings，也不继续实施任务。
 
-- 每轮 Review 必须启动全新的 Reviewer Subagent，不复用上一轮 Reviewer 的上下文。
+- 每轮 Review（包括中断后重试）必须通过 `spawn_agent` 启动全新的 Reviewer Subagent，并显式设置 `fork_turns="none"`，使其从独立的对话上下文开始。
+- 启动消息只提供本轮审查所需的任务信息，包括仓库路径、Review 阶段与模式、进度文件排除路径，以及适用的已确认设计依据和增量审查参数。Reviewer 从工作区自行读取规则和 Diff。
 - Reviewer 不执行测试、Cargo 命令、BRP、GUI 或其他运行时验证。
 - Review 进行期间，不得并发修改 Reviewer 正在审查的内容。
 - Reviewer 根据实际 Diff 和必要上下文判断问题，不以未验证的推测代替具体 Findings。
