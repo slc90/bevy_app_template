@@ -1,4 +1,10 @@
 [template]
 include = ["app/Cargo.toml", "app/src/main.rs", "rules/common-commands.md"]
 
-ignore = ["cargo-generate.toml"]
+# The post hook owns Git initialization for this template.
+vcs = "None"
+
+ignore = ["cargo-generate.toml", "tests/template-git-hooks.ps1"]
+
+[hooks]
+post = [".template-hooks/enable-git-hooks.rhai"]

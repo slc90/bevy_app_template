@@ -47,7 +47,7 @@ cargo check --workspace
 **Workspace Clippy 检查**
 
 ```powershell
-cargo clippy --workspace --all-targets
+cargo clippy --workspace --all-targets -- -D warnings
 ```
 
 ## 构建与测试
