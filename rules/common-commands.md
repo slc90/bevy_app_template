@@ -85,3 +85,9 @@ cargo run -p {{project-name}}
 具体开发流程、测试要求和专项验证分别遵循 `rules/development.md`、`rules/testing.md` 及对应规则。
 
 Windows 命令执行环境遵循 `rules/project-context.md`。
+
+## 开发与发布
+
+生成项目后日常使用 `cargo dev`。检查同一开发配置使用 `cargo check --features dev`、`cargo clippy --features dev --all-targets -- -D warnings`、`cargo test --features dev`，保持相同 Feature 集合以便复用构建缓存。默认路径另用上面的 Workspace 命令验证。
+
+正式发布使用 `cargo build --release`；发布检查见 `docs/features/README.md`。
