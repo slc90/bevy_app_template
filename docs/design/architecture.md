@@ -4,4 +4,5 @@
 - `crates/assets/`：应用 Asset 的统一所有者，公开 `AppAssetPlugin`，可供其他 Crate 使用。资源目录为 `crates/assets/src/assets/`，插件不执行资源加载。
 - `crates/test_utils/`：共享测试与 Benchmark 工具，仅供测试或 Benchmark 使用。
 - `bevy_widgetry`：Git 默认分支依赖，提供窗口、UI Scale 和 App Logging 等能力。
-- `bevy_brp_runtime`：Git 默认分支依赖，提供按配置启用的 BRP 运行时。
+- `bevy_brp_runtime`：Git 默认分支依赖，仅在应用启用 `brp` 后按配置注册。
+- `crates/dev_link/`：应用通过 `dev-link` 可选依赖此 dylib，开启其 `dev` 后聚合 Widgetry 和动态链接的 Bevy。默认成员仅为 `app`，Workspace 全量检查仍覆盖所有成员。

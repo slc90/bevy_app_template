@@ -11,6 +11,9 @@ use bevy::window::{MonitorSelection, PrimaryWindow, WindowPosition, WindowResolu
 use bevy::winit::WinitSettings;
 use bevy::{prelude::*, render::RenderPlugin, tasks::block_on};
 use bevy_app_assets::AppAssetPlugin;
+#[cfg(feature = "dev-link")]
+use bevy_app_dev_link as _;
+#[cfg(feature = "brp")]
 use bevy_brp_runtime::BrpRuntimePlugin;
 use bevy_widgetry::app_logging::{AppLogging, LoggingGuard, log_plugin};
 use bevy_widgetry::scene::WidgetrySceneCommandsExt;
@@ -76,6 +79,7 @@ fn run(logging_ready: &mut bool, guard: &mut Option<LoggingGuard>) -> Result<App
                 ..default()
             }),
     );
+    #[cfg(feature = "brp")]
     if loaded.config.brp_enabled {
         app.add_plugins(BrpRuntimePlugin::with_port(loaded.config.brp_port));
     }

@@ -4,11 +4,19 @@ publish = false
 version.workspace = true
 edition.workspace = true
 
+[features]
+dev = ["dev-link", "brp"]
+dev-link = ["dep:bevy_app_dev_link"]
+brp = ["dep:bevy_brp_runtime"]
+
 [dependencies]
+bevy_app_dev_link = { path = "../crates/dev_link", optional = true, features = [
+  "dev",
+] }
 bevy.workspace = true
 bevy_app_assets = { path = "../crates/assets" }
 bevy_widgetry.workspace = true
-bevy_brp_runtime.workspace = true
+bevy_brp_runtime = { workspace = true, optional = true }
 serde.workspace = true
 ron.workspace = true
 tracing.workspace = true
