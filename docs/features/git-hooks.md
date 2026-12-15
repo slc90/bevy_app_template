@@ -25,7 +25,7 @@ bevy-new = [
 
 之后运行 `cargo bevy-new --name my-app` 即可。
 
-每次 `git commit` 先检查已跟踪文件是否有未暂存的改动；如果有，先暂存或暂时收起这些改动再提交。这样可以避免工作区中的修复掩盖暂存区里的问题。之后 `pre-commit` 依次执行：
+每次 `git commit` 先检查已跟踪文件是否有未暂存的改动；如果有，先暂存或暂时收起这些改动再提交。这样可以避免工作区中的修复掩盖暂存区里的问题。之后 `pre-commit` 用 Taplo CLI（`cargo install taplo-cli --locked`）检查所有已跟踪的 TOML 格式，再按暂存路径选择检查。纯文档提交跳过以下两项；Rust 源码、Cargo.toml 或根目录 rust-toolchain 配置变动触发两项。rustfmt 配置单独触发第一项，根目录 Cargo.lock、.cargo/config、.cargo/config.toml 或 Clippy 配置单独触发第二项。
 
 1. `cargo fmt --all -- --check`：检查 Rust 格式，不修改文件；失败时不再运行 Clippy。
 2. `cargo clippy --workspace --all-targets -- -D warnings`：检查整个 Workspace 的所有目标，把警告视为错误。首次运行可能需要获取并编译依赖。

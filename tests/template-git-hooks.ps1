@@ -17,6 +17,19 @@ try {
         --no-workspace --silent --allow-commands
     if ($LASTEXITCODE -ne 0) { throw 'Direct template generation failed.' }
 
+    Push-Location $project
+    try {
+        $meta = cargo metadata --no-deps --format-version 1 | ConvertFrom-Json
+        $app = $meta.packages | Where-Object name -eq hook-smoke
+        if ($meta.workspace_default_members.Count -ne 1 -or $app.id -notin $meta.workspace_default_members) {
+            throw 'Expected only the generated application by default.'
+        }
+        cargo dev --help | Out-Null
+        if ($LASTEXITCODE -ne 0 -or 'dev-link' -notin $app.features.dev -or 'brp' -notin $app.features.dev) {
+            throw 'Missing development command or features.'
+        }
+    } finally { Pop-Location }
+
     $hooksPath = git -C $project config --local --get core.hooksPath
     if ($LASTEXITCODE -ne 0 -or $hooksPath -cne '.githooks') {
         throw 'The generated Git repository has no local hooks path.'
@@ -97,6 +110,21 @@ fn main() {
         'Tracked files differ from the index' 'fn main() {}'
 
     Invoke-FixtureCommit 'fn main() {}' 'Accept clean code'
+    # A documentation-only commit must not run Cargo, even with a broken toolchain.
+    Set-Content (Join-Path $project 'note.md') 'Documentation' -NoNewline
+    git -C $project add -- note.md
+    if ($LASTEXITCODE -ne 0) { throw 'Could not stage documentation.' }
+    $previous = $env:RUSTUP_TOOLCHAIN
+    try {
+        $env:RUSTUP_TOOLCHAIN = 'unavailable-hook-fixture'
+        Invoke-FixtureCommit 'fn main() {}' 'Accept documentation without Cargo'
+    } finally { $env:RUSTUP_TOOLCHAIN = $previous }
+
+    Set-Content (Join-Path $project 'fixture.toml') 'value=1' -NoNewline
+    git -C $project add -- fixture.toml
+    if ($LASTEXITCODE -ne 0) { throw 'Could not stage TOML.' }
+    Invoke-FixtureCommit 'fn main() {}' 'Reject unformatted TOML' 'fixture.toml|not properly formatted'
+
     Write-Output 'Generated pre-commit hook verified: bad format, Clippy warnings and unstaged tracked changes blocked; clean commit accepted.'
 } finally {
     Remove-Item -LiteralPath $destination -Recurse -Force
