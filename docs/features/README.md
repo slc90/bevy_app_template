@@ -4,6 +4,10 @@
 
 - [新项目的 Git 提交检查](git-hooks.md)：生成项目时自动启用 Rust 格式和严格 Clippy 检查。
 
+## 默认字体
+
+生成的应用使用 Widgetry 内置的微光黑（Lumi Stellune）和 Noto Color Emoji 回退字体，无需在系统安装或在应用中另存字体。显式指定字体的文本不受影响。分发应用时，请附带所用 Widgetry 版本中 [两款字体的许可文件](https://github.com/slc90/bevy_widgetry/tree/main/crates/asset/LICENSES)。
+
 ## 构建模式
 
 生成项目后在根目录使用 `cargo dev`，同时启用 `dev-link` 和 `brp`。只需要其中一项时使用 `cargo run --features dev-link` 或 `cargo run --features brp`。仅编译了 BRP 的应用才会根据 `brp_enabled`（默认开启）和 `brp_port` 注册插件；所有模式共用原配置与校验规则。
